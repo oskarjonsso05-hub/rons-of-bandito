@@ -1,19 +1,103 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
+const liveChannels = [
+  { name: 'TheGamerSE', game: 'Valorant', viewers: '24,8K', tags: ['Svenska', 'Ranked'] },
+  { name: 'NordicSpeed', game: 'Minecraft', viewers: '9,3K', tags: ['Speedrun', 'Chattstyrd'] },
+  { name: 'CozyLina', game: 'Stardew Valley', viewers: '3,1K', tags: ['Cozy', 'Drops'] },
+  { name: 'RetroMicke', game: 'Super Metroid', viewers: '5,6K', tags: ['Retro', 'Any%'] },
+];
 
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const categories = [
+  { name: 'Just Chatting', viewers: '112K tittare' },
+  { name: 'Counter-Strike 2', viewers: '286K tittare' },
+  { name: 'League of Legends', viewers: '344K tittare' },
+  { name: 'Minecraft', viewers: '198K tittare' },
+];
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="GameStream - Live nu">
+  <section class="grid gap-6 py-8 lg:grid-cols-[240px_minmax(0,1fr)]">
+    <aside class="rounded-xl border border-white/10 bg-white/5 p-4">
+      <h2 class="text-base font-semibold">Rekommenderade kanaler</h2>
+      <ul class="mt-4 space-y-3">
+        {liveChannels.map((channel) => (
+          <li class="rounded-lg bg-black/20 p-3">
+            <p class="font-semibold text-white">{channel.name}</p>
+            <p class="text-xs text-gray-300">{channel.game}</p>
+            <p class="mt-1 text-xs text-primary">🔴 {channel.viewers}</p>
+          </li>
+        ))}
+      </ul>
+    </aside>
+
+    <div class="space-y-8">
+      <article class="rounded-2xl border border-white/10 bg-gradient-to-br from-violet-600/30 to-fuchsia-500/20 p-6">
+        <p class="text-sm font-semibold tracking-wide text-primary">LIVE NU</p>
+        <h1 class="mt-3">GameStream – upptäck streamers som på Twitch</h1>
+        <p class="mt-3 max-w-3xl text-gray-100">
+          Kolla på livesändningar, chatta i realtid och hitta nya favoritkanaler inom gaming, e-sport och
+          just chatting.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button class="btn">Bläddra kanaler</button>
+          <button class="btn bg-white/10 text-white">Logga in</button>
+        </div>
+      </article>
+
+      <section>
+        <div class="mb-4 flex items-center justify-between">
+          <h2>Livekanaler för dig</h2>
+          <button class="btn bg-white/10 text-white">Visa fler</button>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {liveChannels.map((channel) => (
+            <article class="overflow-hidden rounded-xl border border-white/10 bg-white/5">
+              <div class="relative h-36 bg-gradient-to-br from-purple-700 to-indigo-900">
+                <span class="absolute left-3 top-3 rounded bg-red-600 px-2 py-1 text-xs font-bold">LIVE</span>
+                <span class="absolute bottom-3 right-3 rounded bg-black/70 px-2 py-1 text-xs">{channel.viewers}</span>
+              </div>
+              <div class="p-4">
+                <h3 class="text-base font-semibold text-white">{channel.name}</h3>
+                <p class="text-sm text-gray-300">{channel.game}</p>
+                <div class="mt-3 flex gap-2">
+                  {channel.tags.map((tag) => <span class="rounded-full bg-white/10 px-2 py-1 text-xs">{tag}</span>)}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Populära kategorier</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((category) => (
+            <article class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <p class="font-semibold text-white">{category.name}</p>
+              <p class="mt-1 text-sm text-gray-300">{category.viewers}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <h2>Adminpanel</h2>
+        <p class="mt-2 text-gray-200">Administratören kan lägga till och moderera featured kanaler på startsidan.</p>
+        <div class="mt-4 grid gap-4 md:grid-cols-2">
+          <div class="rounded-lg bg-black/20 p-4 text-sm">
+            <p class="font-semibold text-white">Inloggning</p>
+            <p class="mt-2">Användarnamn: <span class="font-semibold text-white">the gamer</span></p>
+            <p>Lösenord: <span class="font-semibold text-white">mannen2024A</span></p>
+          </div>
+          <form class="space-y-3 rounded-lg bg-black/20 p-4">
+            <input class="w-full rounded-md border border-white/15 bg-transparent px-3 py-2 text-sm" placeholder="Kanalnamn" />
+            <input class="w-full rounded-md border border-white/15 bg-transparent px-3 py-2 text-sm" placeholder="Kategori" />
+            <input class="w-full rounded-md border border-white/15 bg-transparent px-3 py-2 text-sm" placeholder="Thumbnail URL" />
+            <button class="btn w-full">Lägg till kanal</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </section>
 </Layout>
